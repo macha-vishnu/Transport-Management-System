@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Transport Details{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="register">
+        <div id="about">
+            <!-- <h2>DETAILS OF {{ transport_details.transport_title }}</h2> -->
+        </div>
+    </div>
+
+    <div style="margin-top:30px;">
+        <h3 style="text-align: center;font-weight: bold;">DETAILS OF {{ transport_details.transport_title }}</h3>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="container content">
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='uploads/' ~ transport_details.transport_image) }}"
+                alt="Freight Image">
+        </div>
+
+        <table class="table table-bordered container details-table1">
+            <tr>
+                <th>Title</th>
+                <td>{{ transport_details.transport_title }}</td>
+            </tr>
+            <tr>
+                <th>Owner Name</th>
+                <td>{{ transport_details.full_name }}</td>
+            </tr>
+            <tr>
+                <th>Contact Number</th>
+                <td>{{ transport_details.mobile }}</td>
+            </tr>
+            <tr>
+                <th>Email ID</th>
+                <td>{{ transport_details.email }}</td>
+            </tr>
+            <tr>
+                <th>Weight</th>
+                <td>{{ transport_details.transport_weight_kg }} KG</td>
+            </tr>
+            <tr>
+                <th>Pickup Date</th>
+                <td>{{ transport_details.pickup_date }}</td>
+            </tr>
+            <tr>
+                <th>Delivery Date</th>
+                <td>{{ transport_details.delivery_date }}</td>
+            </tr>
+            <tr>
+                <th>Publishing Date</th>
+                <td>{{ transport_details.date_of_publishing }}</td>
+            </tr>
+        </table>
+        <a href="{{ url_for('PlaceOrder_page',transport_id=transport_details.transport_id)}}"
+            class="btn-archived container" id="link" style="width: 200px; margin-bottom: 20px;">Place an order</a>
+    </div>
+
+{% endblock %}
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.com/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>

@@ -1,0 +1,531 @@
+.colored-title span {
+    color: blue;
+}
+
+.colored-title {
+    color: #A44D00;
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#about {
+    background-color: rgb(162, 48, 6);
+    height: 5px;
+    color: white;
+}
+
+.hero {
+    background-image: url('../static/images/home.jpeg');  
+    background-size: cover;
+    background-position: center;
+    height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(32, 32, 32);
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero h1 {
+    margin-top: 37%;
+    font-size: 2rem;
+}
+
+.card img {
+    height: 250px;
+}
+
+footer {
+    background-color: rgb(162, 48, 6);
+    color: white;
+    padding: 40px 0 10px 0;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* login */
+.header {
+    background-color: #A44D00;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.login-section {
+    background-color: #f8f9fa;
+    padding: 50px 20px;
+}
+
+.login-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-card h4 {
+    color: #A44D00;
+    margin-bottom: 20px;
+}
+
+.btn-custom {
+    background-color: #A44D00;
+    color: white;
+}
+
+.btn-custom:hover {
+    background-color: #872E00;
+}
+
+/* contact */
+.contact-section {
+    padding: 40px;
+}
+
+.contact-details {
+    margin-bottom: 20px;
+}
+
+.contact-details h5 {
+    color: #A44D00; /* Accent color */
+}
+
+.form-sectionc {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 50%;
+}
+
+.form-sectionc h4 {
+    color: #A44D00; /* Accent color */
+    margin-bottom: 20px;
+}
+
+/* add */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.form-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 70%;
+}
+
+label {
+    font-weight: bold;
+}
+
+/* report */
+.table-headerr {
+    background-color: #4d4d4d;
+    color: white;
+}
+
+.tabler img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.btn-archiver {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-archiver:hover {
+    background-color: #c82333;
+}
+
+.tabler-container {
+    margin: 20px 70px;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+
+.tabler {
+    border-collapse: collapse;
+}
+
+.tabler th, .tabler td {
+    padding: 10px;
+    border: none;
+    text-align: center;
+    white-space: nowrap; /* Ensure headers stay in one line */
+}
+
+.btnr {
+    margin-top: 3px;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    height: 30px;
+}
+
+.btn-archivea {
+    background-color: #145e23;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#link {
+    text-decoration: none;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.pagination li {
+    margin: 0 5px;
+}
+
+.pagination a {
+    text-decoration: none;
+    padding: 5px 10px;
+    color: #007bff;
+    border: 1px solid #dee2e6;
+    border-radius: 3px;
+}
+
+.pagination a:hover {
+    background-color: #f1f1f1;
+}
+
+.pagination .active a {
+    background-color: #007bff;
+    color: white;
+}
+
+.pagination .disabled a {
+    color: #6c757d;
+}
+
+#ch_pswd {
+    margin-left: 15%;
+}
+
+/* archive */
+.table-header {
+    background-color: #4d4d4d;
+    color: white;
+}
+
+.table img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.btn-archive {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    width: 100%;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.btn-archive:hover {
+    background-color: #c82333;
+}
+
+.table-container {
+    margin: 20px 0;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+
+.table {
+    border-collapse: collapse;
+}
+
+.table th, .table td {
+    border: none;
+}
+
+/* offers */
+.btn-archived {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    width: 40%;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.btn-archived:hover {
+    background-color: rgb(2, 74, 2);
+}
+
+/* change password */
+#login {
+    color: red;
+}
+
+.btn-submit {
+    background-color: #804000;
+    width: 40%;
+    color: white;
+    height: 40px;
+}
+
+/* details */
+.details-table1 {
+    margin-top: 20px;
+    width: 60%;
+}
+
+.details-table1 th {
+    background-color: #a75826;
+    color: white;
+    font-weight: normal;
+}
+
+.image-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.image-container img {
+    max-width: 500px;
+    height: 250px;
+}
+
+/* register */
+.form-header {
+    background-color: #804000;
+    color: white;
+    padding: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-section1 {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin: 2%;
+}
+
+.form-select, .form-control {
+    width: 100%;
+    height: 2.5rem;
+    margin-bottom: 10px;
+}
+
+#profile {
+    padding: 3px;
+}
+
+#account {
+    width: 250px;
+    height: 250px;
+}
+
+.country, .state, .city {
+    width: 100%;
+    height: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* user dashboard */
+.circle-btn {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: rgb(162, 48, 6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 10px;
+    transition: transform 0.3s ease;
+}
+
+.circle-btn:hover {
+    transform: scale(1.1);
+}
+
+.user_d {
+    margin-left: 20%;
+}
+
+.circle-btn a {
+    color: white;
+    text-decoration: none;
+}
+
+/* user details */
+.details-table {
+    margin-top: 20px;
+    width: 70%;
+}
+
+.details-table th {
+    background-color: #a75826;
+    color: white;
+    font-weight: normal;
+}
+
+/* user offer */
+.about-section {
+    margin: 2%;
+}
+
+.about-section h2 {
+    color: rgb(102, 100, 100);
+    font-size: 30px;
+}
+
+.about-section img {
+    max-width: 100%;
+    height: auto;
+}
+
+.btnu:hover {
+    background-color: #804000;
+    width: 30%;
+    color: white;
+    height: 40px;
+}
+
+/* user report */
+.table-header {
+    background-color: #4d4d4d;
+    color: white;
+}
+
+.table img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.btn-archive:hover {
+    background-color: #c82333;
+}
+
+/* about */
+.about-sectiona {
+    margin: 2%;
+    margin-left: 4%;
+}
+
+.about-sectiona h2 {
+    color: rgb(102, 100, 100);
+    font-size: 30px;
+}
+
+.about-sectiona img {
+    margin-top: 4%;
+    max-width: 100%;
+    height: auto;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #f8f9fa;
+}
+
+.header-title {
+    flex: 1;
+}
+
+.navbar-nav {
+    margin-left: auto;
+}
+
+.navbar-nav .nav-item {
+    margin-left: 15px;
+}
+
+.navbar-nav .nav-link {
+    color: #000;
+    font-weight: bold;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #007bff;
+}
+
+.msg {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* forgot password */
+.header {
+    background-color: #A44D00;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.login-section {
+    background-color: #f8f9fa;
+    padding: 50px 20px;
+}
+
+.login-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-card h4 {
+    color: #A44D00;
+    margin-bottom: 20px;
+}
+
+.btn-custom {
+    background-color: #A44D00;
+    color: white;
+}
+
+.btn-custom:hover {
+    background-color: #872E00;
+}
+

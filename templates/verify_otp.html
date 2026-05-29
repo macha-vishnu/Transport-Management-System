@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Verify_OTP{% endblock %}
+
+{% block content %}
+    <!-- <header class="header">
+        <h1>Transport Management System</h1>
+    </header> -->
+    <div class="register">
+        <div id="about">
+            <!-- <h2>LOGIN</h2> -->
+        </div>
+    </div>
+    <!-- ...existing code... -->
+    <section class="login-section d-flex justify-content-center align-items-center">
+        <div class="login-card col-md-4">
+            <h4 class="text-center" style="font-weight: bold;">Verify OTP</h4>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="alert alert-{{ messages[0][0] }}">
+                {{ messages[0][1] }}
+            </div>
+            {% endif %}
+            {% endwith %}
+            <form id="verifyOtpForm" action="{{ url_for('verify_otp') }}" method="POST">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="otp" class="form-label">OTP</label>
+                        <input type="text" class="form-control" id="otp" name="otp" placeholder="Enter OTP">
+                        <span id="otpError" style="color: red;"></span>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-custom">Verify OTP</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <!-- ...existing code... -->
+    <script>
+        document.getElementById('verifyOtpForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const otp = document.getElementById('otp').value.trim();
+            const otpError = document.getElementById('otpError');
+
+            if (!otp) {
+                otpError.textContent = "Please enter the OTP.";
+                document.getElementById('otp').focus();
+                return false;
+            } else {
+                otpError.textContent = "";
+            }
+
+            fetch('{{ url_for("verify_otp") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams(new FormData(this))
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '{{ url_for("reset_password") }}';
+                } else {
+                    otpError.textContent = 'OTP not matched.';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                otpError.textContent = 'An error occurred while verifying the OTP.';
+            });
+
+            return false;
+        });
+    </script>
+<!-- Footer -->
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

@@ -1,0 +1,487 @@
+{% extends "base.html" %}
+
+{% block title %}User Registration{% endblock %}
+
+{% block content %}
+<div class="register">
+    <div id="about">
+        <!-- <h2>USER REGISTRATION</h2> -->
+    </div>
+</div>
+
+<!-- Registration Form -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="form-section1">
+                <form id="registrationForm" action="{{ url_for('register') }}" method="POST"
+                    enctype="multipart/form-data">
+                    <div class="form-header mt-3 container">
+                        <h2>User Registration Form</h2>
+                    </div>
+                    <div class="msg">{{ msg }}</div>
+                    <!-- User Type -->
+                    <div class="form1">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="userType" class="form-label">Register As</label>
+                                <select class="form-select" id="userType" name="userType">
+                                    <option value="">Select</option>
+                                    <option value="carrier">Carrier</option>
+                                    <option value="forwarder">Forwarder</option>
+                                </select>
+                                <span id="userTypeError" style="color: red;"></span>
+                            </div>
+                        </div>
+                        <hr>
+
+                        <!-- Login ID and Password -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="loginId" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="loginId" name="loginId"
+                                    placeholder="Enter username">
+                                <span id="loginIdError" style="color: red;"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password"
+                                    placeholder="Enter Password">
+                                <span id="passwordError" style="color: red;"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                                    placeholder="Confirm Password">
+                                <span id="confirmPasswordError" style="color: red;"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Account Type</label>
+                                <div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="accountType" id="company"
+                                            value="company">
+                                        <label class="form-check-label" for="company">Company</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="accountType"
+                                            id="privatePerson" value="privatePerson">
+                                        <label class="form-check-label" for="privatePerson">Private Person</label>
+                                    </div>
+                                </div>
+                                <span id="accountTypeError" style="color: red;"></span>
+                            </div>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" name="fullName"
+                                    placeholder="Enter Full Name">
+                                <span id="fullNameError" style="color: red;"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">User Email</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="Enter Email">
+                                <span id="emailError" style="color: red;"></span>
+                            </div>
+                        </div>
+
+                        <!-- Email and Mobile -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="mobile" class="form-label">User Mobile</label>
+                                <input type="tel" class="form-control" id="mobile" name="mobile"
+                                    placeholder="Enter Mobile Number">
+                                <span id="mobileError" style="color: red;"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="date" class="form-label">User Date of Birth</label>
+                                <input type="date" class="form-control" id="date" name="date"
+                                    placeholder="Enter Date of Birth">
+                                <span id="dateError" style="color: red;"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="add" class="form-label">User Address Line 1</label>
+                                <input type="textarea" class="form-control" id="add" name="add"
+                                    placeholder="Enter Address Line 1">
+                                <span id="addressLine1Error" style="color: red;"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="add2" class="form-label">User Address Line 2</label>
+                                <input type="textarea" class="form-control" id="add2" name="add2"
+                                    placeholder="Enter Address Line 2">
+                                <!-- <span id="addressLine2Error" style="color: red;"></span> -->
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label for="userCountry" class="form-label">User Country</label>
+                                <select class="form-select country" id="userCountry" name="userCountry">
+                                    <option value="">Select</option>
+                                    <!-- Country options will be populated by JavaScript -->
+                                </select>
+                                <span id="countryError" style="color: red;"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="userState" class="form-label">User State</label>
+                                <select class="form-select state" id="userState" name="userState">
+                                    <option value="">Select</option>
+                                    <!-- State options will be populated by JavaScript -->
+                                </select>
+                                <span id="stateError" style="color: red;"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label for="userCity" class="form-label">User City</label>
+                                <select class="form-select city" id="userCity" name="userCity">
+                                    <option value="">Select</option>
+                                    <!-- City options will be populated by JavaScript -->
+                                </select>
+                                <span id="cityError" style="color: red;"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="profile" class="form-label">User Picture</label>
+                                <input type="file" class="form-control" id="profile" name="profile"
+                                    placeholder="Enter Profile Picture">
+                                <span id="profilePictureError" style="color: red;"></span>
+                            </div>
+                        </div>
+
+                        <!-- <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="profile" class="form-label">User Picture</label>
+                                    <input type="file" class="form-control" id="profile" name="profile" placeholder="Enter Profile Picture">
+                                </div>
+                            </div> -->
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-custom">SUBMIT</button>
+                        </div>
+                        <div class="text-center mt-3">
+                            Already have an Account? <a href="{{ url_for('login') }}">Login here</a>.
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const countrySelect = document.querySelector('.country');
+    const stateSelect = document.querySelector('.state');
+    const citySelect = document.querySelector('.city');
+    const registrationForm = document.getElementById('registrationForm');
+    const loginIdInput = document.getElementById('loginId');
+    const loginIdError = document.getElementById('loginIdError');
+
+    function loadCountries() {
+        fetch('/countries')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Countries data:", data); // Debugging
+                data.forEach(country => {
+                    const option = document.createElement('option');
+                    option.value = country.id;
+                    option.textContent = country.name;
+                    countrySelect.appendChild(option);
+                });
+            })
+            .catch(error => console.error('Error loading countries:', error));
+
+        stateSelect.disabled = true;
+        citySelect.disabled = true;
+        stateSelect.style.pointerEvents = 'none';
+        citySelect.style.pointerEvents = 'none';
+    }
+
+    function loadStates() {
+        const selectedCountryCode = countrySelect.value;
+
+        stateSelect.innerHTML = '<option value="">Select State</option>';
+        citySelect.innerHTML = '<option value="">Select City</option>';
+
+        fetch(`/countries/${selectedCountryCode}/states`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.id;
+                    option.textContent = state.name;
+                    stateSelect.appendChild(option);
+                });
+                stateSelect.disabled = false;
+                stateSelect.style.pointerEvents = 'auto';
+            })
+            .catch(error => console.error('Error loading states:', error));
+
+        citySelect.disabled = true;
+        citySelect.style.pointerEvents = 'none';
+    }
+
+    function loadCities() {
+        const selectedCountryCode = countrySelect.value;
+        const selectedStateCode = stateSelect.value;
+
+        citySelect.innerHTML = '<option value="">Select City</option>';
+
+        fetch(`/countries/${selectedCountryCode}/states/${selectedStateCode}/cities`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.id;
+                    option.textContent = city.name;
+                    citySelect.appendChild(option);
+                });
+                citySelect.disabled = false;
+                citySelect.style.pointerEvents = 'auto';
+            })
+            .catch(error => console.error('Error loading cities:', error));
+    }
+
+    function validateForm(event) {
+        const userType = document.getElementById('userType').value;
+        const loginId = document.getElementById('loginId').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const accountType = document.querySelector('input[name="accountType"]:checked');
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const mobile = document.getElementById('mobile').value;
+        const dateOfBirth = document.getElementById('date').value;
+        const addressLine1 = document.getElementById('add').value;
+        // const addressLine2 = document.getElementById('add2').value;
+        const city = document.getElementById('userCity').value;
+        const state = document.getElementById('userState').value;
+        const country = document.getElementById('userCountry').value;
+        const profilePicture = document.getElementById('profile').value;
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const mobilePattern = /^[0-9]{10}$/;
+        const namePattern = /^[a-zA-Z\s]+$/;
+        const loginIdPattern = /^[A-Z][a-zA-Z]*$/;
+        const today = new Date().toISOString().split('T')[0];
+
+        let isValid = true;
+
+        if (!userType) {
+            document.getElementById('userTypeError').textContent = "Please select a user type.";
+            document.getElementById('userType').focus();
+            isValid = false;
+        } else {
+            document.getElementById('userTypeError').textContent = "";
+        }
+
+        if (!loginId) {
+            document.getElementById('loginIdError').textContent = "Please enter a username.";
+            document.getElementById('loginId').focus();
+            isValid = false;
+        } else if (loginId.length < 4) {
+            document.getElementById('loginIdError').textContent = "Username must be at least 4 characters long.";
+            document.getElementById('loginId').focus();
+            isValid = false;
+        } else if (!loginIdPattern.test(loginId)) {
+            document.getElementById('loginIdError').textContent = "Username must start with a capital letter and can only contain letters.";
+            document.getElementById('loginId').focus();
+            isValid = false;
+        } else {
+            document.getElementById('loginIdError').textContent = "";
+        }
+
+        if (!password) {
+            document.getElementById('passwordError').textContent = "Please enter a password.";
+            document.getElementById('password').focus();
+            isValid = false;
+        } else if (password.length < 6) {
+            document.getElementById('passwordError').textContent = "Password must be at least 6 characters long.";
+            document.getElementById('password').focus();
+            isValid = false;
+        } else {
+            document.getElementById('passwordError').textContent = "";
+        }
+
+        if (!confirmPassword) {
+            document.getElementById('confirmPasswordError').textContent = "Please confirm your password.";
+            document.getElementById('confirmPassword').focus();
+            isValid = false;
+        } else if (password !== confirmPassword) {
+            document.getElementById('confirmPasswordError').textContent = "Passwords do not match.";
+            document.getElementById('confirmPassword').focus();
+            isValid = false;
+        } else {
+            document.getElementById('confirmPasswordError').textContent = "";
+        }
+
+        if (!accountType) {
+            document.getElementById('accountTypeError').textContent = "Please select an account type.";
+            document.getElementById('company').focus();
+            isValid = false;
+        } else {
+            document.getElementById('accountTypeError').textContent = "";
+        }
+
+        if (!fullName || !namePattern.test(fullName) || fullName.length < 3) {
+            document.getElementById('fullNameError').textContent = "Please enter a valid full name with at least 3 characters.";
+            document.getElementById('fullName').focus();
+            isValid = false;
+        } else {
+            document.getElementById('fullNameError').textContent = "";
+        }
+
+        if (!email || !emailPattern.test(email)) {
+            document.getElementById('emailError').textContent = "Please enter a valid email.";
+            document.getElementById('email').focus();
+            isValid = false;
+        } else {
+            document.getElementById('emailError').textContent = "";
+        }
+
+        if (!mobile || !mobilePattern.test(mobile)) {
+            document.getElementById('mobileError').textContent = "Please enter a valid mobile number.";
+            document.getElementById('mobile').focus();
+            isValid = false;
+        } else {
+            document.getElementById('mobileError').textContent = "";
+        }
+
+        if (!dateOfBirth) {
+            document.getElementById('dateError').textContent = "Please enter your date of birth.";
+            document.getElementById('date').focus();
+            isValid = false;
+        } else if (dateOfBirth > today) {
+            document.getElementById('dateError').textContent = "Future dates are not allowed for date of birth.";
+            document.getElementById('date').focus();
+            isValid = false;
+        } else {
+            document.getElementById('dateError').textContent = "";
+        }
+
+        if (!addressLine1) {
+            document.getElementById('addressLine1Error').textContent = "Please enter your address line 1.";
+            document.getElementById('add').focus();
+            isValid = false;
+        } else {
+            document.getElementById('addressLine1Error').textContent = "";
+        }
+
+        // if (!addressLine2) {
+        //     document.getElementById('addressLine2Error').textContent = "Please enter your address line 2.";
+        //     document.getElementById('add2').focus();
+        //     isValid = false;
+        // } else {
+        //     document.getElementById('addressLine2Error').textContent = "";
+        // }
+
+        if (!city) {
+            document.getElementById('cityError').textContent = "Please select a city.";
+            document.getElementById('userCity').focus();
+            isValid = false;
+        } else {
+            document.getElementById('cityError').textContent = "";
+        }
+
+        if (!state) {
+            document.getElementById('stateError').textContent = "Please select a state.";
+            document.getElementById('userState').focus();
+            isValid = false;
+        } else {
+            document.getElementById('stateError').textContent = "";
+        }
+
+        if (!country) {
+            document.getElementById('countryError').textContent = "Please select a country.";
+            document.getElementById('userCountry').focus();
+            isValid = false;
+        } else {
+            document.getElementById('countryError').textContent = "";
+        }
+
+        if (!profilePicture) {
+            document.getElementById('profilePictureError').textContent = "Please upload a profile picture.";
+            document.getElementById('profile').focus();
+            isValid = false;
+        } else {
+            document.getElementById('profilePictureError').textContent = "";
+        }
+
+        return isValid;
+    }
+
+    // function checkLoginIdExists() {
+    //     const loginId = loginIdInput.value.trim();
+    //     if (!loginId) {
+    //         loginIdError.textContent = '';
+    //         return;
+    //     }
+
+    //     fetch('/check_login_id', {
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'application/json'
+    //         },
+    //         body: JSON.stringify({ loginId: loginId })
+    //     })
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         if (data.exists) {
+    //             loginIdError.textContent = 'Login ID already exists. Please choose a different login ID.';
+    //             // alert('Login ID already exists. Please choose a different login ID.');
+    //         } 
+    //         // else {
+    //         //     loginIdError.textContent = '';
+    //         // }
+    //     })
+    //     .catch(error => console.error('Error checking login ID:', error));
+    // }
+
+    // loginIdInput.addEventListener('input', checkLoginIdExists);
+
+    registrationForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent the default form submission
+
+        if (!validateForm(event)) {
+            return false;
+        }
+
+    //     if (loginIdError.textContent) { // Remove this if loginIdError is not needed
+    //     alert("Invalid Login ID. Please enter a valid Login ID.");
+    //     return false;
+    // }
+        // if (loginIdError.textContent) {
+        //     return false;
+        // }
+
+        // If all validations pass, submit the form
+        this.submit();
+    });
+
+    countrySelect.addEventListener('change', loadStates);
+    stateSelect.addEventListener('change', loadCities);
+    window.onload = loadCountries;
+</script>
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.com/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+{% endblock %}

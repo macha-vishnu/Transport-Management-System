@@ -1,0 +1,65 @@
+.hero {
+    background-image: url('../static/index2.png');
+    /* Replace with your image URL */
+    background-size: cover;
+    background-position: center;
+    height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero h1 {
+    margin-top: 37%;
+    font-size: 2rem;
+}
+
+.card img {
+    height: 250px;
+}
+
+.about-section {
+    background-color: #f8f9fa;
+    padding: 10px 0;
+}
+
+.about-section h2 {
+    color: #6c757d;
+    font-size: 30px;
+}
+
+.about-section img {
+    max-width: 100%;
+    height: auto;}
+    
+footer {
+    margin:0;
+    background-color: rgb(162, 48, 6);
+    color: white;
+    padding: 40px 0 10px 0;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.colored-title span {
+    color: blue;
+}
+
+.colored-title {
+    color: rgb(162, 48, 6);
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar .navbar-brand {
+    margin-right: auto;
+}

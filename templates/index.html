@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<body>
+<div id="about">
+    <!-- <h2>ABOUT</h2> -->
+</div>
+ <!-- About Section -->
+ <div class="container about-section">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="../static/about1.webp" alt="Transportation Image">
+            <!-- <p class="text-center mt-2">Donec luctus ullamcorper nulla</p> -->
+        </div>
+        <div class="col-md-6">
+            <h2>About Transport Management System</h2>
+            <p>
+                A TMS usually "sits" between an ERP or legacy order processing and warehouse/distribution module. A typical scenario would include both inbound (procurement) and outbound (shipping) orders to be evaluated by the TMS Planning Module offering the user various suggested routing solutions. These solutions are evaluated by the user for reasonableness and are passed along to the transportation provider analysis module to select the best mode and least cost provider.
+            </p>
+            <p>
+                Once the best provider is selected, the solution typically generates electronic load tendering and track/trace to execute the optimized shipment with the selected carrier, and later to support freight audit and payment (settlement process). Links back to ERP systems (after orders turned into optimal shipments), and sometimes secondarily to WMS programs also linked to ERP are also common.
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+{% endblock %}

@@ -1,0 +1,587 @@
+{% extends "base.html" %}
+
+{% block title %}Add Freight Details{% endblock %}
+
+{% block content %}
+<div class="register">
+    <div id="about">
+        <!-- <h2>ADD FREIGHT DETAILS</h2> -->
+    </div>
+</div>
+<!-- <div style="margin-top:10px;">
+    <h3 style="text-align: center;font-weight: bold;">ADD FREIGHT DETAILS</h3>
+</div> -->
+<div class="container my-5">
+    <div class="form-section container">
+        <form method="POST" action="{{ url_for('a_transport') }}" enctype="multipart/form-data" id="add_form">
+            <div class="form-header container">
+                <h2>ADD FREIGHT DETAILS</h2>
+            </div>
+            <!-- {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+            {% endif %} -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="transportTitle" class="form-label">Transport Title</label>
+                    <input type="text" id="transportTitle" name="transportTitle" class="form-control"
+                        placeholder="Freight Title">
+                    <span id="titleError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="transportQuantity" class="form-label">Transport Quantity</label>
+                    <input type="number" id="transportQuantity" name="transportQuantity" class="form-control"
+                        placeholder="Freight Quantity">
+                    <span id="quantityError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="pickupCountry" class="form-label">Pickup Country</label>
+                    <select id="pickupCountry" name="pickupCountry" class="form-select">
+                        <option value="" selected>Please Select</option>
+                        <!-- <option value="1">Country A</option>
+                        <option value="2">Country B</option> -->
+                    </select>
+                    <span id="pcountryError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="deliveryCountry" class="form-label">Delivery Country</label>
+                    <select id="deliveryCountry" name="deliveryCountry" class="form-select">
+                        <option value="" selected>Please Select</option>
+                        <!-- <option value="1">Country C</option>
+                        <option value="2">Country D</option> -->
+                    </select>
+                    <span id="dcountryError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="fromState" class="form-label">From State</label>
+                    <select id="fromState" name="fromState" class="form-select">
+                        <option value="" selected>Please Select</option>
+                        <!-- <option value="1">State A</option>
+                        <option value="2">State B</option> -->
+                    </select>
+                    <span id="pstateError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="toState" class="form-label">To State</label>
+                    <select id="toState" name="toState" class="form-select">
+                        <option value="" selected>Please Select</option>
+                        <!-- <option value="1">State C</option>
+                        <option value="2">State D</option> -->
+                    </select>
+                    <span id="dstateError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="pickupDate" class="form-label">Pickup Date</label>
+                    <input type="date" id="pickupDate" name="pickupDate" class="form-control">
+                    <span id="pdateError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="deliveryDate" class="form-label">Delivery Date</label>
+                    <input type="date" id="deliveryDate" name="deliveryDate" class="form-control">
+                    <span id="ddateError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="dateOfPublishing" class="form-label">Date of Publishing</label>
+                    <input type="date" id="dateOfPublishing" name="dateOfPublishing" class="form-control">
+                    <span id="publishingError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="price1" class="form-label">Price</label>
+                    <input type="number" id="price1" name="price1" class="form-control" placeholder="Price">
+                    <span id="priceError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="fromCity" class="form-label">From City</label>
+                    <select id="fromCity" name="fromCity" class="form-select">
+                        <option value="" selected>Please Select</option>
+                        <!-- <option value="1">City A</option>
+                        <option value="2">City B</option> -->
+                    </select>
+                    <span id="pcityError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="toCity" class="form-label">To City</label>
+                    <select id="toCity" name="toCity" class="form-select">
+                        <option value="" selected>Please Select</option>
+                        <!-- <option value="1">City C</option>
+                        <option value="2">City D</option> -->
+                    </select>
+                    <span id="dcityError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="length" class="form-label">Length (cm)</label>
+                    <input type="number" id="length" name="length" class="form-control" placeholder="Length (cm)">
+                    <span id="lengthError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="width" class="form-label">Width (cm)</label>
+                    <input type="number" id="width" name="width" class="form-control" placeholder="Width (cm)">
+                    <span id="widthError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="height" class="form-label">Height (cm)</label>
+                    <input type="number" id="height" name="height" class="form-control" placeholder="Height (cm)">
+                    <span id="heightError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="weight" class="form-label">Transport Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" class="form-control" placeholder="Freight Weight">
+                    <span id="weightError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="pickupAddress" class="form-label">Pickup Address</label>
+                    <input type="text" id="pickupAddress" name="pickupAddress" class="form-control"
+                        placeholder="Pickup Address">
+                    <span id="paddressError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="dropAddress" class="form-label">Drop Address</label>
+                    <input type="text" id="dropAddress" name="dropAddress" class="form-control"
+                        placeholder="Drop Address">
+                    <span id="daddressError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="transportImage" class="form-label">Transport Image</label>
+                    <input type="file" id="transportImage" name="transportImage" class="form-control">
+                    <span id="imageError" style="color: red;"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="description" class="form-control" rows="4"
+                        placeholder="Freight Description"></textarea>
+                    <span id="descriptionError" style="color: red;"></span>
+                </div>
+            </div>
+
+            <!-- <div class="row mb-3">
+
+                <div class="col-md-9">
+                    <label for="checkbox-input" class="me-5">Add Permission</label>
+                    <input type="checkbox" class="form-check-input" id="permissionCheck" name="permissionCheck">
+                    <label class="form-check-label" for="permissionCheck">Check to provide more information</label>
+                </div>
+            </div> -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const pickupCountrySelect = document.getElementById('pickupCountry');
+    const deliveryCountrySelect = document.getElementById('deliveryCountry');
+    const fromStateSelect = document.getElementById('fromState');
+    const toStateSelect = document.getElementById('toState');
+    const fromCitySelect = document.getElementById('fromCity');
+    const toCitySelect = document.getElementById('toCity');
+    const add_form = document.getElementById('add_form');
+
+    function loadCountries() {
+        fetch('/countries')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Countries data:", data); // Debugging
+                data.forEach(country => {
+                    const option = document.createElement('option');
+                    option.value = country.id;
+                    option.textContent = country.name;
+                    pickupCountrySelect.appendChild(option);
+                    deliveryCountrySelect.appendChild(option.cloneNode(true));
+                });
+            })
+            .catch(error => console.error('Error loading countries:', error));
+    }
+
+    function loadStates(selectElement, countryCode) {
+        fetch(`/countries/${countryCode}/states`)
+            .then(response => response.json())
+            .then(data => {
+                selectElement.innerHTML = '<option value="" selected>Please Select</option>'; // Clear previous options
+                data.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.id;
+                    option.textContent = state.name;
+                    selectElement.appendChild(option);
+                });
+                selectElement.disabled = false;
+                selectElement.style.pointerEvents = 'auto';
+            })
+            .catch(error => console.error('Error loading states:', error));
+    }
+
+    function loadCities(selectElement, countryCode, stateCode) {
+        fetch(`/countries/${countryCode}/states/${stateCode}/cities`)
+            .then(response => response.json())
+            .then(data => {
+                selectElement.innerHTML = '<option value="" selected>Please Select</option>'; // Clear previous options
+                data.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.id;
+                    option.textContent = city.name;
+                    selectElement.appendChild(option);
+                });
+                selectElement.disabled = false;
+                selectElement.style.pointerEvents = 'auto';
+            })
+            .catch(error => console.error('Error loading cities:', error));
+    }
+
+    function validateForm(event) {
+        const transportTitle = document.getElementById('transportTitle').value;
+        const transportQuantity = document.getElementById('transportQuantity').value;
+        const pickupCountry = document.getElementById('pickupCountry').value;
+        const deliveryCountry = document.getElementById('deliveryCountry').value;
+        const fromState = document.getElementById('fromState').value;
+        const toState = document.getElementById('toState').value;
+        const pickupDate = document.getElementById('pickupDate').value;
+        const deliveryDate = document.getElementById('deliveryDate').value;
+        const dateOfPublishing = document.getElementById('dateOfPublishing').value;
+        const price = document.getElementById('price1').value;
+        const fromCity = document.getElementById('fromCity').value;
+        const toCity = document.getElementById('toCity').value;
+        const length = document.getElementById('length').value;
+        const width = document.getElementById('width').value;
+        const height = document.getElementById('height').value;
+        const weight = document.getElementById('weight').value;
+        const pickupAddress = document.getElementById('pickupAddress').value;
+        const dropAddress = document.getElementById('dropAddress').value;
+        const transportImage = document.getElementById('transportImage').value;
+        const description = document.getElementById('description').value;
+        const today = new Date().toISOString().split('T')[0];
+
+        let isValid = true;
+        let firstInvalidField = null;
+
+        if (!transportTitle) {
+            document.getElementById('titleError').textContent = "Please enter a transport title.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('transportTitle');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('titleError').textContent = "";
+        }
+
+        if (!transportQuantity || transportQuantity <= 0) {
+            document.getElementById('quantityError').textContent = "Please enter a valid transport quantity greater than 0.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('transportQuantity');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('quantityError').textContent = "";
+        }
+
+        if (!pickupCountry) {
+            document.getElementById('pcountryError').textContent = "Please select a pickup country.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('pickupCountry');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('pcountryError').textContent = "";
+        }
+
+        if (!deliveryCountry) {
+            document.getElementById('dcountryError').textContent = "Please select a delivery country.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('deliveryCountry');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('dcountryError').textContent = "";
+        }
+
+        if (!fromState) {
+            document.getElementById('pstateError').textContent = "Please select a state for pickup.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('fromState');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('pstateError').textContent = "";
+        }
+
+        if (!toState) {
+            document.getElementById('dstateError').textContent = "Please select a state for delivery.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('toState');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('dstateError').textContent = "";
+        }
+
+        if (!pickupDate) {
+            document.getElementById('pdateError').textContent = "Please select a pickup date.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('pickupDate');
+                isValid = false;
+            }
+        } else if (pickupDate < today) {
+            document.getElementById('pdateError').textContent = "Pickup date cannot be in the past.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('pickupDate');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('pdateError').textContent = "";
+        }
+
+        if (!deliveryDate) {
+            document.getElementById('ddateError').textContent = "Please select a delivery date.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('deliveryDate');
+                isValid = false;
+            }
+        } else if (deliveryDate < today) {
+            document.getElementById('ddateError').textContent = "Delivery date cannot be in the past.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('deliveryDate');
+                isValid = false;
+            }
+        } else if (pickupDate > deliveryDate) {
+            document.getElementById('pdateError').textContent = "Pickup date cannot be after the delivery date.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('pickupDate');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('ddateError').textContent = "";
+            document.getElementById('pdateError').textContent = "";
+        }
+
+        if (!dateOfPublishing) {
+            document.getElementById('publishingError').textContent = "Please select a date of publishing.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('dateOfPublishing');
+                isValid = false;
+            }
+        } else if (dateOfPublishing >= today) {
+            document.getElementById('publishingError').textContent = "Date of publishing must be a past date.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('dateOfPublishing');
+                isValid = false;
+            }
+        } else if (dateOfPublishing > pickupDate) {
+            document.getElementById('publishingError').textContent = "Date of publishing cannot be after the pickup date.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('dateOfPublishing');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('publishingError').textContent = "";
+        }
+
+        const pickup = new Date(pickupDate);
+        const delivery = new Date(deliveryDate);
+
+        if ((delivery - pickup) / (1000 * 60 * 60 * 24) < 1) {
+            document.getElementById('ddateError').textContent = "Delivery date must be at least one day after the pickup date.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('deliveryDate');
+                isValid = false;
+            }
+        }
+
+        const pickupDay = new Date(pickupDate).getDay();
+        const deliveryDay = new Date(deliveryDate).getDay();
+
+        if (pickupDay === 0 || pickupDay === 6) {
+            document.getElementById('pdateError').textContent = "Pickup date cannot be on a weekend.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('pickupDate');
+                isValid = false;
+            }
+        }
+
+        if (deliveryDay === 0 || deliveryDay === 6) {
+            document.getElementById('ddateError').textContent = "Delivery date cannot be on a weekend.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('deliveryDate');
+                isValid = false;
+            }
+        }
+
+        if (!price || price <= 0) {
+            document.getElementById('priceError').textContent = "Please enter a valid price greater than 0.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('price1');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('priceError').textContent = "";
+        }
+
+        if (!fromCity) {
+            document.getElementById('pcityError').textContent = "Please select a city for pickup.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('fromCity');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('pcityError').textContent = "";
+        }
+
+        if (!toCity) {
+            document.getElementById('dcityError').textContent = "Please select a city for delivery.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('toCity');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('dcityError').textContent = "";
+        }
+
+        if (!length || length <= 0) {
+            document.getElementById('lengthError').textContent = "Please enter a valid length greater than 0.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('length');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('lengthError').textContent = "";
+        }
+
+        if (!width || width <= 0) {
+            document.getElementById('widthError').textContent = "Please enter a valid width greater than 0.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('width');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('widthError').textContent = "";
+        }
+
+        if (!height || height <= 0) {
+            document.getElementById('heightError').textContent = "Please enter a valid height greater than 0.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('height');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('heightError').textContent = "";
+        }
+
+        if (!weight || weight <= 0) {
+            document.getElementById('weightError').textContent = "Please enter a valid weight greater than 0.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('weight');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('weightError').textContent = "";
+        }
+
+        if (!pickupAddress) {
+            document.getElementById('paddressError').textContent = "Please enter the pickup address.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('pickupAddress');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('paddressError').textContent = "";
+        }
+
+        if (!dropAddress) {
+            document.getElementById('daddressError').textContent = "Please enter the drop address.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('dropAddress');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('daddressError').textContent = "";
+        }
+
+        if (!transportImage) {
+            document.getElementById('imageError').textContent = "Please upload a transport image.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('transportImage');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('imageError').textContent = "";
+        }
+
+        if (!description) {
+            document.getElementById('descriptionError').textContent = "Please enter a description.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('description');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('descriptionError').textContent = "";
+        }
+
+        if (!isValid) {
+            event.preventDefault();
+            if (firstInvalidField) {
+                firstInvalidField.focus();
+            }
+        }
+    }
+
+    pickupCountrySelect.addEventListener('change', () => {
+        fromStateSelect.innerHTML = '<option selected>Please Select</option>';
+        loadStates(fromStateSelect, pickupCountrySelect.value);
+    });
+
+    deliveryCountrySelect.addEventListener('change', () => {
+        toStateSelect.innerHTML = '<option selected>Please Select</option>';
+        loadStates(toStateSelect, deliveryCountrySelect.value);
+    });
+
+    fromStateSelect.addEventListener('change', () => {
+        fromCitySelect.innerHTML = '<option selected>Please Select</option>';
+        loadCities(fromCitySelect, pickupCountrySelect.value, fromStateSelect.value);
+    });
+
+    toStateSelect.addEventListener('change', () => {
+        toCitySelect.innerHTML = '<option selected>Please Select</option>';
+        loadCities(toCitySelect, deliveryCountrySelect.value, toStateSelect.value);
+    });
+
+    add_form.addEventListener('submit', validateForm);
+
+    window.onload = loadCountries;
+</script>
+{% endblock %}
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.com/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

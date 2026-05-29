@@ -1,0 +1,378 @@
+{% extends "base.html" %}
+
+{% block title %}account{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="register">
+        <div id="about">
+            <!-- <h2>SYSTEM ADMIN MANAGEMENT</h2> -->
+        </div>
+    </div>
+
+    <!-- Account Details or Registration Form -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="form-section1">
+                    {% if account_data %}
+                    <!-- Display Account Details -->
+                    <div class="form-header container">
+                        <h2>User PROFILE</h2>
+                    </div>
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('account') }}" id="registrationForm"
+                        enctype="multipart/form-data">
+                        <div class="form1">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Register As</label>
+                                    <p>{{ account_data.role }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Account Type</label>
+                                    <div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="accountType" id="company"
+                                                value="company" {% if account_data.account_type=='company' %}checked{%
+                                                endif %}>
+                                            <label class="form-check-label" for="company">Company</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="accountType"
+                                                id="privatePerson" value="privatePerson" {% if
+                                                account_data.account_type=='privatePerson' %}checked{% endif %}>
+                                            <label class="form-check-label" for="privatePerson">Private Person</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Login ID</label>
+                                    <p>{{ account_data.login_id }}</p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName"
+                                        value="{{ account_data.full_name }}">
+                                    <span id="fullNameError" style="color: red;"></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">User Email</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                        value="{{ account_data.email }}">
+                                    <span id="emailError" style="color: red;"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="mobile" class="form-label">User Mobile</label>
+                                    <input type="tel" class="form-control" id="mobile" name="mobile"
+                                        value="{{ account_data.mobile }}">
+                                    <span id="mobileError" style="color: red;"></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="date" class="form-label">User Date of Birth</label>
+                                    <input type="date" class="form-control" id="date" name="date"
+                                        value="{{ account_data.date_of_birth }}">
+                                    <span id="dateError" style="color: red;"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="add" class="form-label">User Address Line 1</label>
+                                    <input type="textarea" class="form-control" id="add" name="add"
+                                        value="{{ account_data.address_line_1 }}">
+                                    <span id="addressLine1Error" style="color: red;"></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="add2" class="form-label">User Address Line 2</label>
+                                    <input type="textarea" class="form-control" id="add2" name="add2"
+                                        value="{{ account_data.address_line_2 }}">
+                                    <span id="addressLine2Error" style="color: red;"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="userCountry" class="form-label">User Country</label>
+                                    <select name="userCountry" id="userCountry" class="form-select">
+                                        <option value="">Select Country</option>
+                                        {% for country in countries %}
+                                        <option value="{{ country.id }}" {% if country.id == account_data.country_id %}selected{%
+                                            endif %}>{{  account_data.country }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <span id="countryError" style="color: red;"></span>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="userState" class="form-label">User State</label>
+                                    <select name="userState" id="userState" class="form-select">
+                                        <option value="">Select State</option>
+                                        {% for state in states %}
+                                          <option value="{{ state.id }}" {% if state.id == account_data.state_id %}selected{% endif %}>{{ account_data.state }}</option>
+                                        {% endfor %}
+                                      </select>
+                                    <span id="stateError" style="color: red;"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="userCity" class="form-label">User City</label>
+                                    <select name="userCity" id="userCity" class="form-select">
+                                        <option value="">Select City</option>
+                                        {% for city in cities %}
+                                          <option value="{{ city.id }}" {% if city.id == account_data.city_id %}selected{% endif %}>{{ account_data.city }}</option>
+                                        {% endfor %}
+                                      </select>
+                                    <span id="cityError" style="color: red;"></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="profile" class="form-label">User Picture</label>
+                                    <input type="file" class="form-control" id="profile" name="profile">
+                                    <img id="account"
+                                        src="{{ url_for('static', filename='uploads/' ~ account_data.profile_picture_path) }}"
+                                        alt="Profile Picture" class="img-fluid mt-2">
+                                    <br>
+                                    <span id="profilePictureError" style="color: red;"></span>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-custom">UPDATE</button>
+                            </div>
+                        </div>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const registrationForm = document.getElementById('registrationForm');
+
+    function validateForm(event) {
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        const dateOfBirth = document.getElementById('date').value.trim();
+        const addressLine1 = document.getElementById('add').value.trim();
+        const addressLine2 = document.getElementById('add2').value.trim();
+        const country = document.getElementById('userCountry').value.trim();
+        const state = document.getElementById('userState').value.trim();
+        const city = document.getElementById('userCity').value.trim();
+        const profilePicture = document.getElementById('profile').value.trim();
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const mobilePattern = /^[0-9]{10}$/;
+        const namePattern = /^[a-zA-Z\s]+$/;
+        const today = new Date().toISOString().split('T')[0];
+
+        let isValid = true;
+        let firstInvalidField = null;
+
+        if (!fullName || !namePattern.test(fullName)) {
+            document.getElementById('fullNameError').textContent = "Please enter a valid full name.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('fullName');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('fullNameError').textContent = "";
+        }
+
+        if (!email || !emailPattern.test(email)) {
+            document.getElementById('emailError').textContent = "Please enter a valid email.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('email');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('emailError').textContent = "";
+        }
+
+        if (!mobile || !mobilePattern.test(mobile)) {
+            document.getElementById('mobileError').textContent = "Please enter a valid mobile number.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('mobile');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('mobileError').textContent = "";
+        }
+
+        if (!dateOfBirth) {
+            document.getElementById('dateError').textContent = "Please enter your date of birth.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('date');
+                isValid = false;
+            }
+        } else if (dateOfBirth > today) {
+            document.getElementById('dateError').textContent = "Future dates are not allowed for date of birth.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('date');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('dateError').textContent = "";
+        }
+
+        if (!addressLine1) {
+            document.getElementById('addressLine1Error').textContent = "Please enter your address line 1.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('add');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('addressLine1Error').textContent = "";
+        }
+
+        if (!addressLine2) {
+            document.getElementById('addressLine2Error').textContent = "Please enter your address line 2.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('add2');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('addressLine2Error').textContent = "";
+        }
+
+        if (!country) {
+            document.getElementById('countryError').textContent = "Please select a country.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('userCountry');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('countryError').textContent = "";
+        }
+
+        if (!state) {
+            document.getElementById('stateError').textContent = "Please select a state.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('userState');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('stateError').textContent = "";
+        }
+
+        if (!city) {
+            document.getElementById('cityError').textContent = "Please select a city.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('userCity');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('cityError').textContent = "";
+        }
+
+        if (!profilePicture) {
+            document.getElementById('profilePictureError').textContent = "Please upload a profile picture.";
+            if (isValid) {
+                firstInvalidField = document.getElementById('profile');
+                isValid = false;
+            }
+        } else {
+            document.getElementById('profilePictureError').textContent = "";
+        }
+
+        if (!isValid) {
+            event.preventDefault();
+            if (firstInvalidField) {
+                firstInvalidField.focus();
+            }
+        } else {
+            alert('Profile updated successfully!');
+        }
+    }
+
+    registrationForm.addEventListener('submit', validateForm);
+
+    const countrySelect = document.getElementById('userCountry');
+    const stateSelect = document.getElementById('userState');
+    const citySelect = document.getElementById('userCity');
+
+    function loadCountries() {
+        fetch('/countries')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Countries data:", data); // Debugging
+                data.forEach(country => {
+                    const option = document.createElement('option');
+                    option.value = country.id;
+                    option.textContent = country.name;
+                    countrySelect.appendChild(option);
+                });
+            })
+            .catch(error => console.error('Error loading countries:', error));
+    }
+
+    function loadStates() {
+        const selectedCountryCode = countrySelect.value;
+
+        stateSelect.innerHTML = '<option value="">Select State</option>';
+        citySelect.innerHTML = '<option value="">Select City</option>';
+
+        fetch(`/countries/${selectedCountryCode}/states`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.id;
+                    option.textContent = state.name;
+                    stateSelect.appendChild(option);
+                });
+                stateSelect.disabled = false;
+                stateSelect.style.pointerEvents = 'auto';
+            })
+            .catch(error => console.error('Error loading states:', error));
+
+        citySelect.disabled = true;
+        citySelect.style.pointerEvents = 'none';
+    }
+
+    function loadCities() {
+        const selectedCountryCode = countrySelect.value;
+        const selectedStateCode = stateSelect.value;
+
+        citySelect.innerHTML = '<option value="">Select City</option>';
+
+        fetch(`/countries/${selectedCountryCode}/states/${selectedStateCode}/cities`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.id;
+                    option.textContent = city.name;
+                    citySelect.appendChild(option);
+                });
+                citySelect.disabled = false;
+                citySelect.style.pointerEvents = 'auto';
+            })
+            .catch(error => console.error('Error loading cities:', error));
+    }
+
+    countrySelect.addEventListener('change', loadStates);
+    stateSelect.addEventListener('change', loadCities);
+
+    window.onload = loadCountries;
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.com/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+{% endblock %}

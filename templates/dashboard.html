@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+    <div class="register">
+        <div id="about">
+            <!-- <h2>COMPANY DASHBOARD</h2> -->
+        </div>
+        </div>
+    <div style="margin-top:20px;"><h3 style="text-align: center;font-weight: bold;">COMPANY DASHBOARD</h3></div>
+    <!-- Main Content -->
+    <div class="container text-center my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-2">
+                <a href="{{url_for('a_transport')}}">
+                    <div class="circle-btn">Add Transport</div>
+                </a>
+            </div>
+            <div class="col-md-2">
+                <a href="{{url_for('report')}}">
+                    <div class="circle-btn">Transport Report</div>
+                </a>
+            </div>
+            <div class="col-md-2">
+                <a href="{{url_for('archive')}}">
+                    <div class="circle-btn">Transport Archives</div>
+                </a>
+            </div>
+            <div class="col-md-2">
+                <a href="{{url_for('account')}}">
+                    <div class="circle-btn">My Account</div>
+                </a>
+            </div>
+            <div class="col-md-2">
+                <a href="{{url_for('change_password')}}">
+                    <div class="circle-btn">Change Password</div>
+                </a>
+            </div>
+            <div class="col-md-2">
+                <a href="{{url_for('logout')}}">
+                    <div class="circle-btn">Logout</div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <style>
+        a {
+            text-decoration: none;
+        }
+    </style>
+    {% endblock %}

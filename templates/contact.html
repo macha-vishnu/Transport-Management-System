@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="register">
+    <div id="about">
+        <!-- <h2>CONTACT US</h2> -->
+    </div>
+
+    <div style="margin-top:10px;">
+        <h3 style="text-align: center;font-weight: bold;">CONTACT US</h3>
+    </div>
+    <section class="contact-section container">
+        <div class="row">
+            <!-- Contact Details -->
+            <div class="col-md-6 contact-details mt-5">
+                <h5>Address</h5>
+                <p>1st Floor,Vasawi Niwas Shopping Complex,<br>Gopuram Road, Puttaparthi,<br>Sri Sathya Sai District, AP
+                    515134</p>
+                <br>
+                <h5>Business Hours</h5>
+                <p>Monday - Friday: 10am to 7pm<br>Saturday: 10am to 5pm<br>Sunday: Closed</p>
+                <br>
+                <h5>Telephone</h5>
+                <p>+91 9949237758<br>+91 9346190779</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-md-6 form-sectionc">
+                <h4>Drop us a line so that we can hear from you</h4>
+                <form id="contactForm" method="POST" action="{{url_for('contact')}}">
+                    {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                    {% endif %}
+                    {% if success %}
+                    <div class="alert alert-success">{{ success }}</div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name">
+                        <span id="nameError" style="color: red;"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        <span id="emailError" style="color: red;"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="phone" name="phone"
+                            placeholder="Enter your phone number">
+                        <span id="phoneError" style="color: red;"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="4"
+                            placeholder="Enter your message"></textarea>
+                        <span id="messageError" style="color: red;"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section container">
+        <div class="row">
+            <div class="col-12">
+                <!-- <h4 class="text-center mb-4">Our Location</h4> -->
+                <!-- <div class="map-responsive">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019112484172!2d-122.419415484681!3d37.77492977975971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064f0e2b1b1%3A0x4a0b0c0b0b0b0b0b!2sSan%20Francisco%2C%20CA%2C%20USA!5e0!3m2!1sen!2sin!4v1633021234567!5m2!1sen!2sin" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+                </div> -->
+                <div class="map"><iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3868.4633029687893!2d77.8086567741414!3d14.167620887532461!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb165e66314f0eb%3A0x8ecc5f506d5e994d!2sMITRAz%20Foundation!5e0!3m2!1sen!2sin!4v1728727016769!5m2!1sen!2sin"
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.com/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function (event) {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const phoneError = document.getElementById('phoneError');
+            const messageError = document.getElementById('messageError');
+
+            const mobilePattern = /^[0-9]{10}$/;
+
+            let isValid = true;
+
+            if (name === '') {
+                nameError.textContent = 'Name cannot be empty.';
+                if (isValid) {
+                    document.getElementById('name').focus();
+                    isValid = false;
+                }
+            } else {
+                nameError.textContent = '';
+            }
+
+            if (email === '') {
+                emailError.textContent = 'Email cannot be empty.';
+                if (isValid) {
+                    document.getElementById('email').focus();
+                    isValid = false;
+                }
+            } else {
+                emailError.textContent = '';
+            }
+
+            if (!phone || !mobilePattern.test(phone)) {
+                phoneError.textContent = "Please enter a valid mobile number.";
+                if (isValid) {
+                    document.getElementById('phone').focus();
+                    isValid = false;
+                }
+            } else {
+                phoneError.textContent = '';
+            }
+
+            // if (phone === '') {
+            //     phoneError.textContent = 'Mobile number cannot be empty.';
+            //     if (isValid) {
+            //         document.getElementById('phone').focus();
+            //         isValid = false;
+            //     }
+            // } else {
+            //     phoneError.textContent = '';
+            // }
+
+            if (message === '') {
+                messageError.textContent = 'Message cannot be empty.';
+                if (isValid) {
+                    document.getElementById('message').focus();
+                    isValid = false;
+                }
+            } else {
+                messageError.textContent = '';
+            }
+
+            if (!isValid) {
+                event.preventDefault();
+            }
+
+            return isValid;
+        });
+    </script>
+    {% endblock %}

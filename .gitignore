@@ -1,0 +1,19 @@
+templates/base1.html
+
+templates/base3.html
+
+templates/home.html
+
+templates/login2.html
+
+.env
+
+# Ignore virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+

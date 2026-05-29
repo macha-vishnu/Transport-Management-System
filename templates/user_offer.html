@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Make an Order{% endblock %}
+
+{% block content %}
+<div id="about">
+    <!-- <h2>MAKE AN OFFER</h2> -->
+</div>
+
+<!-- <div style="margin-top:20px;"><h3 style="text-align: center;font-weight: bold;">MAKE AN ORDER</h3></div> -->
+
+<!-- Offer Form -->
+<div class="container mt-4 mb-4" id="ch_pswd">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="form-section">
+                <form id="orderForm" method="POST" action="{{ url_for('place_order')}}">
+                    <div class="form-header mt-2 container">
+                        <h2>PLACE AN ORDER</h2>
+                    </div>
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                    <input type="hidden" id="transport_id" name="transport_id" value={{transport.transport_id}}>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="orderDetails" class="form-label">Order Details</label>
+                            <textarea class="form-control" id="orderDetails" name="orderDetails" rows="3"
+                                placeholder="Enter Order Details"></textarea>
+                            <span id="orderDetailsError" style="color: red;"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="msg" class="form-label">Enter your message</label>
+                            <textarea class="form-control" id="msg" name="msg" placeholder="Enter your message"
+                                rows="4"></textarea>
+                            <span id="msgError" style="color: red;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Submit and Pay Buttons -->
+                    <div class="d-grid mb-3">
+                        <div class="row">
+                            <div class="col">
+                                <button type="submit" class="btn btnu btn-submit w-100" id="submitOrderBtn">Submit Order</button>
+                            </div>
+                            <div class="col">
+                                <button type="button" class="btn btn-primary w-100" id="payWithStripeBtn">Pay with Stripe</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.com/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+    function validateForm() {
+        const orderDetails = document.getElementById('orderDetails').value.trim();
+        const msg = document.getElementById('msg').value.trim();
+        const orderDetailsError = document.getElementById('orderDetailsError');
+        const msgError = document.getElementById('msgError');
+        let isValid = true;
+        let firstInvalidField = null;
+
+        if (orderDetails === '') {
+            orderDetailsError.textContent = 'Order Details cannot be empty.';
+            if (isValid) {
+                firstInvalidField = document.getElementById('orderDetails');
+                isValid = false;
+            }
+        } else {
+            orderDetailsError.textContent = '';
+        }
+
+        if (msg === '') {
+            msgError.textContent = 'Message cannot be empty.';
+            if (isValid) {
+                firstInvalidField = document.getElementById('msg');
+                isValid = false;
+            }
+        } else {
+            msgError.textContent = '';
+        }
+
+        if (!isValid && firstInvalidField) {
+            firstInvalidField.focus();
+        }
+
+        return isValid;
+    }
+
+    document.getElementById('submitOrderBtn').addEventListener('click', function (event) {
+        if (!validateForm()) {
+            event.preventDefault();
+        }
+    });
+
+    document.getElementById('payWithStripeBtn').addEventListener('click', async (event) => {
+        event.preventDefault();
+        if (validateForm()) {
+            const stripe = Stripe('pk_test_51QojkoDkqc5xESYRJe7GjiCgzrALwYu3XCwZMkjHt9vesNblpYvXw5rE9YNR4ErMxoUTy4hXhSVD3FUFWVxwH0Eo00kNu9Eg9h');
+            const { error } = await stripe.redirectToCheckout({
+                sessionId: '{{ checkout_session_id }}'
+            });
+            if (error) {
+                console.error(error);
+            }
+        }
+    });
+</script>
+
+{% endblock %}
